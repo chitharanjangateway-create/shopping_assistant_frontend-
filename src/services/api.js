@@ -1,11 +1,21 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
-const BACKEND_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
+const DEFAULT_PROD_API_URL = 'https://myproject-backend.onrender.com';
+const RAW_API_URL = (
+  import.meta.env.VITE_API_BASE_URL ||
+  import.meta.env.VITE_API_URL ||
+  DEFAULT_PROD_API_URL
+)
+  .trim()
+  .replace(/\/+$/, '');
+
+export const API_URL = RAW_API_URL.replace(/\/api$/i, '');
+export const API_BASE_URL = `${API_URL}/api`;
+const BACKEND_ORIGIN = API_URL;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 15000,
+  timeout: 60000,
 });
 
 api.interceptors.request.use(
