@@ -1,6 +1,6 @@
 import axios from 'axios';
 
-const DEFAULT_PROD_API_URL = 'https://myproject-backend.onrender.com';
+const DEFAULT_PROD_API_URL = 'https://shopping-assistant-backend-1.onrender.com';
 const RAW_API_URL = (
   import.meta.env.VITE_API_BASE_URL ||
   import.meta.env.VITE_API_URL ||
